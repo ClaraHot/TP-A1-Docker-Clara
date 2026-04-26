@@ -1,0 +1,17 @@
+cd Desktop
+mkdir TP_Docker_Clara
+cd TP_Docker_Clara
+echo flask > requirements.txt
+# -t permet de donner un nom à ton image
+docker build -t clara-flask-app .
+# -t permet de donner un nom à ton image
+docker build -t clara-flask-app .
+docker run -d -p 5000:5000 --name clara-container clara-flask-app
+docker login
+docker login -u hotclara
+docker tag clara-flask-app hotclara/clara-flask-app
+docker push hotclara/clara-flask-app
+docker login -u hotclara
+docker tag clara-flask-app hotclara/clara-flask-app
+docker push hotclara/clara-flask-app
+doskey /history > historique.txt
